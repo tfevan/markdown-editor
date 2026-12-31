@@ -1,10 +1,17 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import type { SaveStatus } from '@/composables/useAutosave'
 import { getTextStats } from '@/utils/stats'
 
-const props = defineProps<{ text: string }>()
+const props = defineProps<{ text: string; saveStatus: SaveStatus }>()
 const syncEnabled = defineModel<boolean>('syncEnabled', { required: true })
 const stats = computed(() => getTextStats(props.text))
+
+const SAVE_LABELS: Record<SaveStatus, string> = {
+  saved: 'Saved in this browser',
+  saving: 'Saving…',
+  failed: 'Not saved: storage is unavailable',
+}
 </script>
 
 <template>
@@ -17,6 +24,10 @@ const stats = computed(() => getTextStats(props.text))
       <li class="hidden sm:block">Lines: {{ stats.lines.toLocaleString() }}</li>
       <li class="hidden sm:block">{{ stats.readingMinutes }} min read</li>
     </ul>
+
+    <span :class="{ 'font-medium text-red-600 dark:text-red-400': saveStatus === 'failed' }">
+      {{ SAVE_LABELS[saveStatus] }}
+    </span>
 
     <label class="flex cursor-pointer items-center gap-2">
       <input

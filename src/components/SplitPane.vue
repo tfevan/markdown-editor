@@ -55,13 +55,13 @@ function onKeydown(event: KeyboardEvent): void {
   <div
     ref="container"
     :style="style"
-    class="flex h-full min-h-0 flex-col md:flex-row"
+    class="flex h-full min-h-0 flex-col md:flex-row print-flow"
     :class="{ 'cursor-col-resize select-none': dragging }"
   >
     <!-- v-show keeps the editor's undo history when the view changes. -->
     <div
       v-show="mode !== 'preview'"
-      class="min-h-0 min-w-0"
+      class="min-h-0 min-w-0 print-flow"
       :class="mode === 'split' ? 'flex-1 md:flex-none md:basis-(--split)' : 'flex-1'"
     >
       <slot name="start" />
@@ -76,7 +76,7 @@ function onKeydown(event: KeyboardEvent): void {
       :aria-valuenow="Math.round(size)"
       :aria-valuemin="MIN"
       :aria-valuemax="MAX"
-      class="h-px shrink-0 touch-none bg-slate-200 outline-none transition-colors hover:bg-violet-500 focus-visible:bg-violet-500 md:h-auto md:w-1 md:cursor-col-resize dark:bg-slate-800"
+      class="h-px shrink-0 touch-none bg-slate-200 outline-none transition-colors hover:bg-violet-500 focus-visible:bg-violet-500 md:h-auto md:w-1 md:cursor-col-resize dark:bg-slate-800 no-print"
       :class="{ 'bg-violet-500!': dragging }"
       @pointerdown="onPointerDown"
       @pointermove="onPointerMove"
@@ -86,7 +86,7 @@ function onKeydown(event: KeyboardEvent): void {
       @dblclick="resize(DEFAULT)"
     />
 
-    <div v-show="mode !== 'editor'" class="min-h-0 min-w-0 flex-1">
+    <div v-show="mode !== 'editor'" class="min-h-0 min-w-0 flex-1 no-print">
       <slot name="end" />
     </div>
   </div>

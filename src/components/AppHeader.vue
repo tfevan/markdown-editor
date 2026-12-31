@@ -35,7 +35,8 @@ const MOON = 'M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z'
       </div>
     </div>
 
-    <div class="flex items-center gap-2">
+    <div class="flex flex-wrap items-center gap-2">
+      <slot />
       <div
         role="group"
         aria-label="View mode"

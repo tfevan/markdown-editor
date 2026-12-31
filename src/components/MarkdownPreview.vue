@@ -19,7 +19,7 @@ defineExpose({ container })
     ref="container"
     aria-label="Preview"
     tabindex="0"
-    class="h-full overflow-auto p-5 outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-inset sm:p-8"
+    class="h-full overflow-auto p-5 outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-inset sm:p-8 print-flow"
     @scroll.passive="onScroll"
   >
     <!-- eslint-disable-next-line vue/no-v-html -- sanitized by renderMarkdown() -->

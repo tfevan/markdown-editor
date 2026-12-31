@@ -2,7 +2,14 @@
 @import 'highlight.js/styles/github-dark.css';
 @plugin '@tailwindcss/typography';
 
-@custom-variant dark (&:where(.dark, .dark *));
+/* Dark styles apply on screen only, so printed pages stay readable. */
+@custom-variant dark {
+  @media screen {
+    &:where(.dark, .dark *) {
+      @slot;
+    }
+  }
+}
 
 @layer base {
   html {
@@ -54,4 +61,20 @@
 .markdown-body pre code.hljs {
   padding: 0;
   background: transparent;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  /* The preview prints in every view mode, over as many pages as it needs. */
+  .print-flow {
+    display: block !important;
+    height: auto !important;
+    overflow: visible !important;
+    border: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+  }
 }

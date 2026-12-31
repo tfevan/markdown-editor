@@ -66,7 +66,18 @@ function onScroll(): void {
   }
 }
 
-defineExpose({ textarea })
+/** Replaces the whole document as a single undoable edit. */
+function replaceAll(text: string): void {
+  edit(({ text: current }) => ({
+    from: 0,
+    to: current.length,
+    insert: text,
+    selectionStart: 0,
+    selectionEnd: 0,
+  }))
+}
+
+defineExpose({ textarea, replaceAll })
 </script>
 
 <template>
