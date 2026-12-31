@@ -3,19 +3,65 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Markdown Editor — Free Online Editor with Live Preview</title>
     <meta
       name="description"
-      content="Free online Markdown editor with live preview, syntax highlighting, auto-save and HTML or PDF export."
+      content="Free online Markdown editor with live preview, syntax highlighting, auto-save and HTML or PDF export. Private: your text stays in your browser."
     />
     <meta name="author" content="Talha Faisal" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="theme-color" content="#6d28d9" />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Markdown Editor - Live Preview" />
-    <meta property="og:description" content="Write Markdown and see it rendered instantly." />
-    <meta property="og:url" content="https://md.talhaf.com/" />
     <link rel="canonical" href="https://md.talhaf.com/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Markdown Editor" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content="https://md.talhaf.com/" />
+    <meta property="og:title" content="Markdown Editor — Free Online Editor with Live Preview" />
+    <meta
+      property="og:description"
+      content="Write Markdown and see it rendered instantly. Auto-save, HTML and PDF export, dark mode."
+    />
+    <meta property="og:image" content="https://md.talhaf.com/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Markdown Editor showing source and live preview" />
+
+    <!-- X (Twitter) -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Markdown Editor — Free Online Editor with Live Preview" />
+    <meta
+      name="twitter:description"
+      content="Write Markdown and see it rendered instantly. Auto-save, HTML and PDF export, dark mode."
+    />
+    <meta name="twitter:image" content="https://md.talhaf.com/og-image.png" />
+    <meta name="twitter:image:alt" content="Markdown Editor showing source and live preview" />
+
+    <!-- Icons -->
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>Markdown Editor - Live Preview</title>
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Markdown Editor",
+        "url": "https://md.talhaf.com/",
+        "description": "Free online Markdown editor with live preview, auto-save and HTML or PDF export.",
+        "image": "https://md.talhaf.com/og-image.png",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "author": { "@type": "Person", "name": "Talha Faisal" }
+      }
+    </script>
+
     <script>
       // Applies the theme before the first paint to avoid a flash.
       try {
@@ -29,6 +75,13 @@
   </head>
   <body>
     <div id="app"></div>
+    <noscript>
+      <h1>Markdown Editor</h1>
+      <p>
+        A free online Markdown editor with live preview, auto-save and HTML or PDF export. Please
+        enable JavaScript to use it.
+      </p>
+    </noscript>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
